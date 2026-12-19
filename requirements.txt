@@ -1,0 +1,29 @@
+# Plant Monitor Application - Requirements
+# Python dependencies for running the existing GUI + backend application.
+# Review and pin exact versions after validating on your development machine.
+
+# Network monitoring
+icmplib
+
+# MySQL database connectivity
+PyMySQL
+cryptography
+
+# GUI
+# tkinter is included with most standard Windows Python installations.
+# Install separately only if your Python distribution does not include it.
+
+# File watching / backend utilities
+watchdog
+
+# Testing and code quality (CI / development)
+pytest
+ruff
+
+# Windows EXE packaging
+pyinstaller
+
+# Optional: include only if your actual GUI/backend imports them
+Pillow
+requests
+numpy
