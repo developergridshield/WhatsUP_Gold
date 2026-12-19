@@ -1,0 +1,45 @@
+
+name: WhatsUP Gold EXE Build
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build GUI EXE
+        run: |
+          pyinstaller --clean --noconfirm --onefile --windowed --name WhatsUP_Gold_GUI --icon=logo1.ico --add-data "plant.png;." --add-data "igr.png;." --add-data "router.png;." Gui.py
+
+      - name: Build Backend EXE
+        run: |
+          pyinstaller --clean --noconfirm --onefile --name WhatsUP_Gold_Backend backend.py
+
+      - name: Upload EXE Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhatsUP-Gold-Windows-EXE
+          path: |
+            dist/WhatsUP_Gold_GUI.exe
+            dist/WhatsUP_Gold_Backend.exe
+          retention-days: 30
